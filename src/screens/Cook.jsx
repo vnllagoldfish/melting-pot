@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button, Chip, CuisineChip, DualPhoto, Fire, HomeIndicator, IconCircle, NavBar, Stagger, StatusBar, Stamp, Toggle } from '../components/ui.jsx';
 import Icon from '../components/Icon.jsx';
 import { Character, FaceStack, FriendAvatar } from '../components/Character.jsx';
@@ -233,6 +233,46 @@ export function Details() {
   );
 }
 
+// "Mia, Steph, Jordan" or "Mom, Dad, Auntie Ngozi + 9 more". Shows up to three
+// names, dropping names (and growing the "+ x more") until the line fits its row.
+export function memberLine(names, fits) {
+  if (!names.length) return 'Just you so far';
+  for (let k = Math.min(3, names.length); k >= 1; k--) {
+    const rest = names.length - k;
+    const text = names.slice(0, k).join(', ') + (rest ? ` + ${rest} more` : '');
+    if (k === 1 || fits(text)) return text;
+  }
+  return names[0];
+}
+
+let measureCtx;
+function MemberLine({ names }) {
+  const ref = useRef(null);
+  const [text, setText] = useState(() => memberLine(names, () => true));
+  const key = names.join('|');
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    let alive = true;
+    const measure = () => {
+      if (!alive) return;
+      measureCtx = measureCtx || document.createElement('canvas').getContext('2d');
+      const cs = getComputedStyle(el);
+      measureCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const width = el.clientWidth;
+      setText(memberLine(names, (t) => measureCtx.measureText(t).width <= width));
+    };
+    measure();
+    if (document.fonts) document.fonts.ready.then(measure);
+    return () => { alive = false; };
+  }, [key]);
+  return (
+    <span ref={ref} className="t-small sec ellipsis" title={names.join(', ')}>
+      {text}
+    </span>
+  );
+}
+
 export function Share() {
   const nav = useNav();
   const { state, toggleShare, post } = useApp();
@@ -246,7 +286,7 @@ export function Share() {
         {groups.map((g) => (
           <div key={g.name} className="row group-row" style={{ background: state.share[g.name] ? 'var(--mp-surface)' : 'var(--mp-sunken)' }}>
             <FaceStack faces={g.faces} size={36} />
-            <span className="grow"><span className="t-sub" style={{ display: 'block' }}>{g.name}</span><span className="t-small sec">{g.size}</span></span>
+            <span className="grow"><span className="t-sub" style={{ display: 'block' }}>{g.name}</span><MemberLine names={g.members || []} /></span>
             <Toggle on={!!state.share[g.name]} label={`Share with ${g.name}`} onChange={() => toggleShare(g.name)} />
           </div>
         ))}

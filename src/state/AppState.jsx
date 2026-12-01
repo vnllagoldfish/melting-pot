@@ -58,7 +58,7 @@ export function AppProvider({ children }) {
       toggleShare: (g) => set((s) => ({ share: { ...s.share, [g]: !s.share[g] } })),
       toggleYum: (id) => set((s) => ({ yum: { ...s.yum, [id]: !s.yum[id] } })),
       toggleRecipe: (id) => set((s) => ({ recipeAsked: { ...s.recipeAsked, [id]: !s.recipeAsked[id] } })),
-      addGroup: (name) => set((s) => ({ extraGroups: [...s.extraGroups, { name, size: '1 cook', latest: 'Invite friends with a link', faces: ['ex3', 'ex1', 'ex6'] }], share: { ...s.share, [name]: false } })),
+      addGroup: (name) => set((s) => ({ extraGroups: [...s.extraGroups, { name, size: '1 cook', latest: 'Invite friends with a link', faces: ['ex3', 'ex1', 'ex6'], members: [] }], share: { ...s.share, [name]: false } })),
       // The dual-camera capture is simulated with a sample photo pair.
       startDraft: () =>
         set((s) => {

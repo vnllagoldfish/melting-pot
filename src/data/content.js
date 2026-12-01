@@ -27,9 +27,9 @@ export const INGREDIENTS = ['shapes-purpleFlower', 'shapes-orangeTriangle', 'sha
 export const SCATTER = [[318, 48, -12], [22, 628, 10], [322, 640, -8], [44, 716, 14], [312, 716, -18]];
 
 export const GROUPS = [
-  { name: 'Roommates', size: '3 cooks', latest: 'Mia made shakshuka', faces: ['ex7', 'ex2', 'ex4'] },
-  { name: 'Family', size: '12 cooks', latest: 'Mom challenged you', faces: ['ex5', 'ex6', 'ex1'] },
-  { name: 'Lab friends', size: '5 cooks', latest: 'Quiet this week', faces: ['ex8', 'ex3', 'ex2'] },
+  { name: 'Roommates', size: '3 cooks', latest: 'Mia made shakshuka', faces: ['ex7', 'ex2', 'ex4'], members: ['Mia', 'Steph', 'Jordan'] },
+  { name: 'Family', size: '12 cooks', latest: 'Mom challenged you', faces: ['ex5', 'ex6', 'ex1'], members: ['Mom', 'Dad', 'Auntie Ngozi', 'Tolu', 'Kemi', 'Uncle Femi', 'Grandma', 'Ada', 'Chidi', 'Bisi', 'Tunde', 'Ife'] },
+  { name: 'Lab friends', size: '5 cooks', latest: 'Quiet this week', faces: ['ex8', 'ex3', 'ex2'], members: ['Ana', 'Priya', 'Marcus', 'Wen', 'Diego'] },
 ];
 
 export const FRIENDS = [['Mia', 'ex7'], ['Steph', 'ex2'], ['Jordan', 'ex4'], ['Ana', 'ex8']];
