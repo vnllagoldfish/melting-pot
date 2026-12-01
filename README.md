@@ -4,6 +4,8 @@ A social cooking app for college students and young adults cooking for themselve
 
 This repo is a clickable React prototype of the iOS app, built from the high-fidelity Figma frames.
 
+**Try it:** https://vnllagoldfish.github.io/melting-pot/
+
 ![Melting Pot screens](docs/screens.png)
 
 ## What you can do in the prototype
@@ -46,6 +48,8 @@ Build a static site into `dist/` (it uses relative paths, so it can be hosted fr
 ```bash
 npm run build
 ```
+
+Every push to `main` builds and deploys the site to GitHub Pages through `.github/workflows/deploy.yml`.
 
 ## How it's built
 
