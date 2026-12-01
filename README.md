@@ -51,7 +51,7 @@ Build a static site into `dist/` (it uses relative paths, so it can be hosted fr
 npm run build
 ```
 
-Every push to `main` builds and deploys the site to GitHub Pages through `.github/workflows/deploy.yml`.
+Every push to `main` builds and deploys the site to GitHub Pages through `.github/workflows/deploy.yml`, and to the team's Vercel project (build settings in `vercel.json`).
 
 ## How it's built
 
