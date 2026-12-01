@@ -59,14 +59,14 @@ export function AppProvider({ children }) {
       toggleYum: (id) => set((s) => ({ yum: { ...s.yum, [id]: !s.yum[id] } })),
       toggleRecipe: (id) => set((s) => ({ recipeAsked: { ...s.recipeAsked, [id]: !s.recipeAsked[id] } })),
       addGroup: (name) => set((s) => ({ extraGroups: [...s.extraGroups, { name, size: '1 cook', latest: 'Invite friends with a link', faces: ['ex3', 'ex1', 'ex6'] }], share: { ...s.share, [name]: false } })),
-      startDraft: ({ photo, selfie } = {}) =>
+      // The dual-camera capture is simulated with a sample photo pair.
+      startDraft: () =>
         set((s) => {
           const cuisine = s.challenge ? 'Nigerian' : 'Vietnamese';
-          const own = Boolean(photo);
           return {
             draft: {
-              photo: own ? photo : asset(s.challenge ? 'photos/jollof.jpg' : 'photos/pho.jpg'),
-              selfie: own ? selfie || null : asset(s.challenge ? 'photos/jollof-selfie.jpg' : 'photos/pho-selfie.jpg'),
+              photo: asset(s.challenge ? 'photos/jollof.jpg' : 'photos/pho.jpg'),
+              selfie: asset(s.challenge ? 'photos/jollof-selfie.jpg' : 'photos/pho-selfie.jpg'),
               cuisine,
               dish: CUISINES[cuisine].dish,
               caption: s.challenge ? 'Took on Mom’s jollof challenge' : 'First pho from scratch',

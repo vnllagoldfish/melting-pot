@@ -17,7 +17,7 @@ This repo is a clickable React prototype of the iOS app, built from the high-fid
   - Each answered step drops an ingredient into the pot.
 - **Shape your cook:** build your character from the hand-drawn library (shape, color, eyes, mouth). The same character shows up on every screen, and your look is remembered in the browser.
 - **Cook and post:**
-  1. It's Go Time, then Serve it up, a dual-camera capture. Artifacts and browsers can't use the camera here, so a sample photo stands in. Log from camera roll lets you pick your own photo.
+  1. It's Go Time, then Serve it up, a dual-camera capture. The prototype can't use the camera, so a sample photo pair stands in. There is no camera-roll upload: every post is taken live.
   2. A food check that guesses the dish and cuisine. You can change it, or mark it burnt.
   3. Optional details: cooked with, cooked for, recipe.
   4. Choose which groups get it.

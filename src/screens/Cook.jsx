@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button, Chip, CuisineChip, DualPhoto, Fire, HomeIndicator, IconCircle, NavBar, Stagger, StatusBar, Stamp, Toggle } from '../components/ui.jsx';
 import Icon from '../components/Icon.jsx';
 import { Character, FaceStack, FriendAvatar } from '../components/Character.jsx';
@@ -10,15 +10,8 @@ import { asset } from '../data/assets.js';
 
 export function GoTime({ challenge = false }) {
   const nav = useNav();
-  const { state, set, startDraft } = useApp();
-  const file = useRef();
+  const { state, set } = useApp();
   useEffect(() => set({ challenge }), [challenge]);
-  const fromRoll = (e) => {
-    const f = e.target.files && e.target.files[0];
-    if (!f) return;
-    startDraft({ photo: URL.createObjectURL(f) });
-    nav.go('looking', 'reveal');
-  };
   return (
     <>
       <StatusBar />
@@ -36,9 +29,7 @@ export function GoTime({ challenge = false }) {
       </div>
       <div className="cta">
         <Button onClick={() => nav.go('camera', 'fade')}>Serve it up</Button>
-        <Button variant="ghost" onClick={() => file.current.click()}>Log from camera roll</Button>
       </div>
-      <input ref={file} type="file" accept="image/*" hidden onChange={fromRoll} />
       <HomeIndicator />
     </>
   );
