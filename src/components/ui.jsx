@@ -1,6 +1,7 @@
 import Icon from './Icon.jsx';
 import { useNav } from '../state/Navigator.jsx';
-import { STAMP_FILL } from '../data/cuisines.js';
+import { useMemo } from 'react';
+import { CUISINES, STAMP_FILL } from '../data/cuisines.js';
 import { asset } from '../data/assets.js';
 
 export function StatusBar() {
@@ -49,6 +50,7 @@ const FLAGS = {
   Korean: (<><rect width="16" height="16" fill="#fff" /><path d="M5 8a3 3 0 0 1 6 0z" fill="#CD2E3A" /><path d="M5 8a3 3 0 0 0 6 0z" fill="#0047A0" /></>),
   Japanese: (<><rect width="16" height="16" fill="#fff" /><circle cx="8" cy="8" r="3.4" fill="#BC002D" /></>),
   Chinese: (<><rect width="16" height="16" fill="#DE2910" /><path d="M4.5 3l.6 1.8H7L5.5 6l.6 1.8L4.5 6.7 2.9 7.8 3.5 6 2 4.8h1.9z" fill="#FFDE00" /></>),
+  Greek: (<><rect width="16" height="16" fill="#0D5EAF" /><rect y="1.78" width="16" height="1.78" fill="#fff" /><rect y="5.33" width="16" height="1.78" fill="#fff" /><rect y="8.89" width="16" height="1.78" fill="#fff" /><rect y="12.44" width="16" height="1.78" fill="#fff" /><rect width="8.89" height="8.89" fill="#0D5EAF" /><rect x="3.55" width="1.78" height="8.89" fill="#fff" /><rect y="3.55" width="8.89" height="1.78" fill="#fff" /></>),
 };
 export const Flag = ({ cuisine }) => (FLAGS[cuisine] ? <svg className="flag" viewBox="0 0 16 16" aria-hidden="true">{FLAGS[cuisine]}</svg> : null);
 
@@ -71,12 +73,21 @@ const STAMP_POINTS = (() => {
   return pts.join(' ');
 })();
 
-export function Stamp({ color, code, size = 44 }) {
+// Passport stamp: the scalloped stamp shape filled with the country's flag.
+let stampId = 0;
+export function Stamp({ cuisine, size = 44 }) {
+  const id = useMemo(() => `stamp-${++stampId}`, []);
+  const c = CUISINES[cuisine];
   return (
-    <div className="stamp" style={{ width: size, height: size }} aria-label={`${code} stamp`}>
-      <svg viewBox="0 0 44 44" width={size} height={size} aria-hidden="true"><polygon points={STAMP_POINTS} fill={STAMP_FILL[color]} /></svg>
-      <span style={{ color: color === 'Violet' ? 'var(--mp-on-brand)' : 'var(--mp-ink)', fontSize: Math.round(size * 0.27) }}>{code}</span>
-    </div>
+    <span className="stamp" style={{ width: size, height: size }} role="img" aria-label={`${c ? c.country : cuisine} stamp`}>
+      <svg viewBox="0 0 44 44" width={size} height={size} aria-hidden="true">
+        <defs><clipPath id={id}><polygon points={STAMP_POINTS} /></clipPath></defs>
+        <g clipPath={`url(#${id})`}>
+          {FLAGS[cuisine] ? <g transform="scale(2.75)">{FLAGS[cuisine]}</g> : <rect width="44" height="44" fill={STAMP_FILL[c?.color] || '#F97BAD'} />}
+        </g>
+        <polygon points={STAMP_POINTS} fill="none" stroke="rgba(22,22,26,.18)" strokeWidth="1" />
+      </svg>
+    </span>
   );
 }
 

@@ -31,8 +31,10 @@ This repo is a clickable React prototype of the iOS app, built from the high-fid
 - **Progress:**
   - **Journey:** a painted trail and a photo calendar of what you cooked.
   - **Campfire checkpoint:** what keeps a streak going.
-  - **Profile:** stats and stamps.
+  - **Profile:** stats and flag stamps for each country you've cooked. Tap a stamp to see every meal from that country.
   - **Wardrobe:** customize your cook, with locked items showing what to cook to earn them.
+
+On a desktop the app sits in an iPhone frame. On a phone (600px wide or less) it runs full screen like a native app, without the mockup's clock, status icons or home bar. On iPhone, Share → Add to Home Screen opens it without browser bars.
 
 Screens can be opened directly with a hash, for example `#journey`, `#feed`, `#profile` or `#wardrobe`.
 

@@ -39,31 +39,51 @@ const SCREENS = {
 // Screens that can be opened directly with #name in the URL.
 const DEEP_LINKS = ['feed', 'journey', 'profile', 'wardrobe', 'challenge', 'groups', 'campfire', 'welcome', 'q1', 'q3', 'shape', 'ready'];
 
-function useDeviceScale() {
-  const [scale, setScale] = useState(1);
+// Screens are designed on a 402 x 874 iPhone canvas. The top 44px is the status bar,
+// which a real phone already draws, so app mode trims it.
+const DESIGN_W = 402;
+const DESIGN_H = 874;
+const STATUS_TRIM = 44;
+
+function useLayout() {
+  const read = () => {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    // Phone-sized screens get the real-app layout: full screen, no mockup frame.
+    if (vw <= 600) {
+      const scale = Math.min(vw / DESIGN_W, vh / (DESIGN_H - STATUS_TRIM));
+      return { app: true, scale, width: vw / scale, height: vh / scale };
+    }
+    const scale = Math.min((vw - 32) / DESIGN_W, (vh - 48) / DESIGN_H, 1);
+    return { app: false, scale, width: DESIGN_W, height: DESIGN_H };
+  };
+  const [layout, setLayout] = useState(read);
   useEffect(() => {
-    const fit = () => {
-      const narrow = window.innerWidth <= 480;
-      const w = window.innerWidth - (narrow ? 0 : 32);
-      const h = window.innerHeight - (narrow ? 0 : 48);
-      setScale(Math.min(w / 402, h / 874, narrow ? 2 : 1));
-    };
-    fit();
+    const fit = () => setLayout(read());
     window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
+    window.addEventListener('orientationchange', fit);
+    return () => {
+      window.removeEventListener('resize', fit);
+      window.removeEventListener('orientationchange', fit);
+    };
   }, []);
-  return scale;
+  return layout;
 }
 
 export default function App() {
-  const scale = useDeviceScale();
+  const { app, scale, width, height } = useLayout();
   const hash = window.location.hash.slice(1);
   const initial = DEEP_LINKS.includes(hash) ? hash : 'splash';
+  useEffect(() => {
+    document.documentElement.classList.toggle('app-mode', app);
+  }, [app]);
   return (
     <AppProvider>
       <div className="stage-bg">
-        <div className="scaler" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
-          <div className="device">
+        <div
+          className={`scaler${app ? ' app' : ''}`}
+          style={app ? { width, height, transform: `scale(${scale})` } : { transform: `translate(-50%, -50%) scale(${scale})` }}
+        >
+          <div className={`device${app ? ' app' : ''}`} style={app ? { width, height } : undefined}>
             <Navigator screens={SCREENS} initial={initial} />
           </div>
         </div>

@@ -2,10 +2,10 @@ import { Button, Chip, Fire, HomeIndicator, IconCircle, NavBar, Stagger, StatusB
 import Icon from '../components/Icon.jsx';
 import Picker from '../components/Picker.jsx';
 import { Character } from '../components/Character.jsx';
-import { streakDays, useApp } from '../state/AppState.jsx';
+import { mealLog, streakDays, useApp } from '../state/AppState.jsx';
 import { useNav } from '../state/Navigator.jsx';
-import { cuisineByCode } from '../data/cuisines.js';
-import { CALENDAR_PHOTOS, MONTH_OFFSET, PREP_DAYS, TODAY } from '../data/content.js';
+import { CUISINES, cuisineNameByCode } from '../data/cuisines.js';
+import { CALENDAR_PHOTOS, MONTH_OFFSET, PREP_DAYS, TODAY, novemberDate } from '../data/content.js';
 import { asset } from '../data/assets.js';
 
 function DaySheet({ day, photo }) {
@@ -122,12 +122,41 @@ export function Campfire() {
   );
 }
 
+function CountryMealsSheet({ cuisine }) {
+  const nav = useNav();
+  const { state } = useApp();
+  const c = CUISINES[cuisine];
+  const meals = mealLog(state).filter((m) => m.cuisine === cuisine).reverse();
+  return (
+    <>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+        <Stamp cuisine={cuisine} size={52} />
+        <div>
+          <h2 className="t-heading">{c.country}</h2>
+          <p className="t-small sec">{meals.length} {cuisine} meal{meals.length === 1 ? '' : 's'} this month</p>
+        </div>
+      </div>
+      <div className="col" style={{ gap: 8, marginBottom: 16 }}>
+        {meals.map((m, i) => (
+          <Stagger i={i} key={`${m.day}-${i}`} className="meal-row">
+            <img src={m.photo} alt="" />
+            <span className="grow">
+              <span className="t-strong" style={{ display: 'block' }}>{m.dish}</span>
+              <span className="t-small sec">{m.today ? 'Today' : novemberDate(m.day)}</span>
+            </span>
+            {m.kind !== 'New dish' && <Chip>{m.kind === 'Repeat favorite' ? 'Repeat' : m.kind}</Chip>}
+          </Stagger>
+        ))}
+      </div>
+      <Button variant="sunken" onClick={nav.closeSheet}>Close</Button>
+    </>
+  );
+}
+
 export function Profile() {
   const nav = useNav();
   const { state } = useApp();
-  const recent = state.posted
-    ? [state.posted.photo, asset('journey/d14.jpg'), asset('journey/d13.jpg')]
-    : [asset('journey/d14.jpg'), asset('journey/d13.jpg'), asset('journey/d12.jpg')];
+  const recent = mealLog(state).slice(-3).reverse().map((m) => m.photo);
   return (
     <>
       <StatusBar />
@@ -152,7 +181,14 @@ export function Profile() {
         <div className="card col" style={{ padding: 16, gap: 8 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}><span className="t-sub">Stamps</span><span className="t-small sec">{state.stamps.length} of 40</span></div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            {state.stamps.map((code) => <Stamp key={code} color={(cuisineByCode(code) || { color: 'Pink' }).color} code={code} />)}
+            {state.stamps.map((code) => {
+              const name = cuisineNameByCode(code);
+              return (
+                <button key={code} className="stamp-btn" aria-label={`${CUISINES[name].country}: see your ${name} meals`} onClick={() => nav.openSheet(() => <CountryMealsSheet cuisine={name} />)}>
+                  <Stamp cuisine={name} />
+                </button>
+              );
+            })}
             <span className="next-stamp muted"><Icon name="lock" size={18} /></span>
           </div>
         </div>

@@ -41,4 +41,21 @@ export const MOM_POST = { id: 'mom', who: 'Mom', ava: 'ex5', meta: 'Family · 1d
 export const TODAY = 17;
 export const MONTH_OFFSET = 5; // (day + 5) % 7 gives the Monday-first column
 export const CALENDAR_PHOTOS = { 1: 'd1', 2: 'd2', 3: 'd3', 6: 'd6', 7: 'd7', 9: 'd9', 12: 'd12', 13: 'd13', 14: 'd14', 16: 'd9' };
+
+// Everything you cooked this month before today. `cuisine` is null for meals without one (a snack, a prep salad).
+export const MEAL_LOG = [
+  { day: 1, dish: 'Sausage pizza and garlic bread', cuisine: 'Italian', kind: 'New dish', photo: 'd1' },
+  { day: 2, dish: 'Margherita and cacio e pepe', cuisine: 'Italian', kind: 'New dish', photo: 'd2' },
+  { day: 3, dish: 'Beef pho', cuisine: 'Vietnamese', kind: 'New dish', photo: 'd3' },
+  { day: 6, dish: 'Street tacos for the floor', cuisine: 'Mexican', kind: 'New dish', photo: 'd6' },
+  { day: 7, dish: 'Horiatiki salad', cuisine: 'Greek', kind: 'New dish', photo: 'd7' },
+  { day: 9, dish: 'Burrito bowl', cuisine: 'Mexican', kind: 'New dish', photo: 'd9' },
+  { day: 12, dish: 'Carrot and zucchini ribbons', cuisine: null, kind: 'Meal prep', photo: 'd12' },
+  { day: 13, dish: 'Chocolate dipped bananas', cuisine: null, kind: 'New dish', photo: 'd13' },
+  { day: 14, dish: 'Pesto rigatoni', cuisine: 'Italian', kind: 'New dish', photo: 'd14' },
+  { day: 16, dish: 'Burrito bowl, again', cuisine: 'Mexican', kind: 'Repeat favorite', photo: 'd9' },
+];
+
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+export const novemberDate = (day) => `${WEEKDAYS[(day - 1) % 7]}, Nov ${day}`;
 export const PREP_DAYS = [4, 5, 10];

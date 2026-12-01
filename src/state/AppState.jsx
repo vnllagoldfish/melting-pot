@@ -2,8 +2,9 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { DEFAULT_CHARACTER } from '../data/character.js';
 import { CUISINES } from '../data/cuisines.js';
 import { asset } from '../data/assets.js';
+import { MEAL_LOG, TODAY } from '../data/content.js';
 
-const KEY = 'melting-pot.v1';
+const KEY = 'melting-pot.v2';
 
 function load() {
   try {
@@ -20,8 +21,9 @@ function initialState() {
     username: saved.username || 'snowwhite23',
     answers: { frequency: null, experience: null, goal: null, budget: null, time: null },
     diet: [],
-    unlocked: saved.unlocked || ['Chef', 'Coppola', 'Chili', 'Bandana', 'Hachimaki'],
-    stamps: saved.stamps || ['It', 'Mx', 'Kr', 'Jp'],
+    // Earned from the meals in MEAL_LOG: Italian, Vietnamese, Mexican, Greek.
+    unlocked: saved.unlocked || ['Chef', 'Coppola', 'Bamboo', 'Chili', 'Sun hat'],
+    stamps: saved.stamps || ['It', 'Vn', 'Mx', 'Gr'],
     meals: saved.meals || 27,
     share: { Roommates: true, Family: true, 'Lab friends': false },
     extraGroups: [],
@@ -103,3 +105,13 @@ export function AppProvider({ children }) {
 
 export const useApp = () => useContext(AppContext);
 export const streakDays = (state) => (state.posted ? 2 : 1);
+
+// This month's meals, oldest first, including today's post once it's shared.
+export function mealLog(state) {
+  const log = MEAL_LOG.map((m) => ({ ...m, photo: asset(`journey/${m.photo}.jpg`) }));
+  if (state.posted) {
+    const p = state.posted;
+    log.push({ day: TODAY, dish: p.dish, cuisine: p.cuisine, kind: p.kind, photo: p.photo, today: true });
+  }
+  return log;
+}

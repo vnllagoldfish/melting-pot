@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button, Chip, CuisineChip, DualPhoto, Fire, HomeIndicator, IconCircle, NavBar, Stagger, StatusBar, Stamp, Toggle } from '../components/ui.jsx';
 import Icon from '../components/Icon.jsx';
 import { Character, FaceStack, FriendAvatar } from '../components/Character.jsx';
-import { streakDays, useApp } from '../state/AppState.jsx';
+import { mealLog, streakDays, useApp } from '../state/AppState.jsx';
 import { useNav } from '../state/Navigator.jsx';
 import { CUISINES } from '../data/cuisines.js';
 import { FRIENDS, GROUPS } from '../data/content.js';
@@ -325,10 +325,10 @@ export function Served() {
       </Stagger>
       <Stagger i={1} className="card abs col" style={{ left: 24, top: 480, width: 354, padding: 16, gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          {p.newStamp ? <Stamp color={c.color} code={c.code} /> : <IconCircle name="flame" size={44} bg="var(--mp-lime)" />}
+          <Stamp cuisine={p.cuisine} />
           <div>
-            <p className="t-strong">{p.newStamp ? `${c.country} stamp collected` : p.kind === 'New dish' ? 'Another stamp in the book' : `${p.kind} counts`}</p>
-            <p className="t-small sec">{p.newStamp ? `Your first ${p.cuisine} dish` : `Meal ${state.meals} · your roll is now ${streakDays(state)} days`}</p>
+            <p className="t-strong">{p.newStamp ? `${c.country} stamp collected` : p.kind === 'New dish' ? `Back to ${c.country}` : `${p.kind} counts`}</p>
+            <p className="t-small sec">{p.newStamp ? `Your first ${p.cuisine} dish` : `${p.cuisine} meal ${mealLog(state).filter((m) => m.cuisine === p.cuisine).length} · your roll is now ${streakDays(state)} days`}</p>
           </div>
         </div>
         <div className="progress"><div style={{ width: `${progress}%` }} /></div>

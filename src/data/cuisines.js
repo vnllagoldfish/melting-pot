@@ -8,7 +8,10 @@ export const CUISINES = {
   Korean: { code: 'Kr', color: 'Amber', country: 'Korea', region: 'East Asia', dish: 'Kimchi jjigae', hat: 'Bandana', item: 'Bandana', why: 'For your first Korean dish.' },
   Japanese: { code: 'Jp', color: 'Violet', country: 'Japan', region: 'East Asia', dish: 'Onigiri', hat: 'Hachimaki', item: 'Hachimaki', why: 'For your first Japanese dish.' },
   Chinese: { code: 'Cn', color: 'Amber', country: 'China', region: 'East Asia', dish: 'Dumplings', hat: 'Bao', item: 'Bao Bun', why: 'For your first Chinese dish.' },
+  Greek: { code: 'Gr', color: 'Violet', country: 'Greece', region: 'Europe', dish: 'Horiatiki salad', hat: 'Sun hat', item: 'Island Sun Hat', why: 'For your first Greek dish.' },
 };
+
+export const cuisineNameByCode = (code) => Object.keys(CUISINES).find((n) => CUISINES[n].code === code);
 
 export const STAMP_FILL = { Violet: '#4D3CE3', Amber: '#F8AB30', Pink: '#F97BAD', Lime: '#E0FF45' };
 

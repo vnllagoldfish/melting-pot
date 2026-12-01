@@ -28,7 +28,21 @@ p, h1, h2 { margin: 0; }
 .stage-bg { position: relative; height: 100%; }
 .scaler { position: absolute; left: 50%; top: 50%; width: 402px; height: 874px; transform-origin: center; }
 .device { position: relative; width: 402px; height: 874px; background: var(--mp-page); border-radius: 48px; overflow: hidden; box-shadow: 0 30px 80px rgba(22, 22, 26, .18), 0 0 0 10px #16161A; isolation: isolate; }
-@media (max-width: 480px) { .device { border-radius: 0; box-shadow: none; } }
+/* App mode (phones): no mockup. The app fills the screen, the fake status bar and
+   home indicator are hidden, and each screen keeps its 402px design width, centred,
+   shifted up by the status bar's height. Extra height goes to the space above the
+   bottom bars. */
+html.app-mode, html.app-mode body { background: var(--mp-page); }
+.scaler.app { left: 0; top: 0; transform-origin: 0 0; }
+.device.app { border-radius: 0; box-shadow: none; }
+.device.app .screen { left: 50%; right: auto; width: 402px; margin-left: -201px; top: -44px; bottom: 0; }
+.device.app .status, .device.app .home-ind { display: none; }
+.device.app .toast { top: 16px; }
+.device.app .cta { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+.device.app .cta.fill { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+.device.app .tabbar { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+.device.app .screen.scroll .tabbar { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+.device.app .sheet { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
 .screen { position: absolute; inset: 0; background: var(--mp-page); overflow: hidden; }
 .screen.scroll { overflow-y: auto; scrollbar-width: none; }
 .screen.scroll::-webkit-scrollbar { display: none; }
@@ -90,8 +104,8 @@ p, h1, h2 { margin: 0; }
 .nav { position: absolute; top: 54px; left: 0; right: 0; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; z-index: 20; }
 .nav .ttl { font-weight: 700; font-size: 16px; }
 .nav .spacer { width: 40px; }
-.tabbar { position: absolute; left: 24px; top: 770px; width: 354px; height: 72px; padding: 0 8px; border-radius: 28px; background: var(--mp-surface); box-shadow: var(--shadow-1); display: flex; align-items: center; justify-content: space-between; z-index: 25; }
-.screen.scroll .tabbar { position: sticky; top: auto; bottom: 32px; left: auto; margin: -104px 24px 0; }
+.tabbar { position: absolute; left: 24px; bottom: 32px; width: 354px; height: 72px; padding: 0 8px; border-radius: 28px; background: var(--mp-surface); box-shadow: var(--shadow-1); display: flex; align-items: center; justify-content: space-between; z-index: 25; }
+.screen.scroll .tabbar { position: sticky; bottom: 32px; left: auto; margin: -104px 24px 0; }
 .tab { width: 84px; height: 56px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 700; font-size: 12px; letter-spacing: .01em; color: var(--mp-ink-3); transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out); }
 .tab.on { background: var(--mp-sunken); color: var(--mp-ink); }
 .cook-btn { width: 56px; height: 56px; border-radius: 28px; background: var(--mp-brand); color: var(--mp-on-brand); display: grid; place-items: center; transition: background-color 90ms; }
@@ -125,6 +139,11 @@ button.row:active { background: var(--mp-sunken); }
 .progress { height: 10px; border-radius: 5px; background: var(--mp-sunken); overflow: hidden; }
 .progress div { height: 100%; border-radius: 5px; background: var(--mp-brand); transition: width 600ms var(--ease-out); }
 .stats { display: flex; justify-content: space-between; padding: 16px 24px; }
+.stamp-btn { border-radius: 50%; transition: transform 140ms var(--ease-pop); }
+.stamp-btn:active { transform: scale(.92); }
+.meal-row { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 20px; background: var(--mp-page); }
+.meal-row img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; flex: none; }
+.meal-row .grow { flex: 1; min-width: 0; }
 .next-stamp { width: 44px; height: 44px; border-radius: 22px; background: var(--mp-sunken); display: grid; place-items: center; }
 .recent { flex: 1; aspect-ratio: 1; border-radius: 20px; overflow: hidden; background: var(--mp-sunken-strong); }
 .recent img { width: 100%; height: 100%; object-fit: cover; }
@@ -168,7 +187,9 @@ button.row:active { background: var(--mp-sunken); }
 
 /* splash + simmer */
 .splash-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #cfe9f1; }
-.skip { position: absolute; left: 0; right: 0; bottom: 36px; text-align: center; font-weight: 700; font-size: 12px; color: var(--mp-on-brand); text-shadow: 0 1px 3px rgba(0, 0, 0, .45); z-index: 5; opacity: .9; }
+/* The whole splash is the skip target; the label just tells you so. */
+.skip { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: center; padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)); cursor: pointer; }
+.skip span { font-weight: 700; font-size: 12px; color: var(--mp-on-brand); text-shadow: 0 1px 3px rgba(0, 0, 0, .45); opacity: .9; }
 .bubble { width: 10px; height: 10px; border-radius: 5px; animation: bubble 600ms ease-in-out 3; }
 @keyframes bubble { 50% { transform: translateY(-6px); } }
 .float { transform: rotate(var(--r)); animation: float 2.4s ease-in-out infinite alternate; }
@@ -183,10 +204,10 @@ button.row:active { background: var(--mp-sunken); }
 
 /* camera */
 .cam-inset { position: absolute; left: 268px; top: 126px; width: 110px; height: 142px; border-radius: 14px; background: var(--mp-sunken); box-shadow: inset 0 0 0 3px var(--mp-brand); display: grid; place-items: center; animation: pop-in 180ms var(--ease-pop); }
-.shutter { position: absolute; left: 159px; top: 712px; width: 84px; height: 84px; border-radius: 42px; box-shadow: inset 0 0 0 4px var(--mp-surface); display: grid; place-items: center; }
+.shutter { position: absolute; left: 159px; bottom: 78px; width: 84px; height: 84px; border-radius: 42px; box-shadow: inset 0 0 0 4px var(--mp-surface); display: grid; place-items: center; }
 .shutter span { width: 66px; height: 66px; border-radius: 33px; background: var(--mp-brand); transition: transform 90ms var(--ease-out); }
 .shutter:active span { transform: scale(.92); }
-.flip-btn { position: absolute; left: 302px; top: 728px; width: 52px; height: 52px; border-radius: 26px; background: var(--mp-ink-2); color: var(--mp-on-brand); display: grid; place-items: center; }
+.flip-btn { position: absolute; left: 302px; bottom: 94px; width: 52px; height: 52px; border-radius: 26px; background: var(--mp-ink-2); color: var(--mp-on-brand); display: grid; place-items: center; }
 .flash { position: absolute; inset: 0; background: #fff; z-index: 90; pointer-events: none; animation: flash 260ms ease-out forwards; }
 @keyframes flash { from { opacity: .9; } to { opacity: 0; } }
 @keyframes pop-in { from { transform: scale(.9); } }

@@ -33,7 +33,9 @@ export function Splash() {
         aria-label="Melting Pot: the sky pans down to a hill where a cook walks in"
       />
       <StatusBar />
-      <button className="skip" onClick={next}>Tap to skip</button>
+      <button className="skip" onClick={next} aria-label="Skip intro">
+        <span>Tap to skip</span>
+      </button>
       <HomeIndicator />
     </>
   );
