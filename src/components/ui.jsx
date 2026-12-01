@@ -63,17 +63,8 @@ export function CuisineChip({ cuisine, selected, onClick }) {
   );
 }
 
-const STAMP_POINTS = (() => {
-  const pts = [];
-  const n = 14, R = 22, r = 22 * 0.84;
-  for (let i = 0; i < n * 2; i++) {
-    const a = (Math.PI * i) / n - Math.PI / 2, rad = i % 2 ? r : R;
-    pts.push(`${(22 + rad * Math.cos(a)).toFixed(2)},${(22 + rad * Math.sin(a)).toFixed(2)}`);
-  }
-  return pts.join(' ');
-})();
 
-// Passport stamp: the scalloped stamp shape filled with the country's flag.
+// Passport stamp: a circle filled with the country's flag.
 let stampId = 0;
 export function Stamp({ cuisine, size = 44 }) {
   const id = useMemo(() => `stamp-${++stampId}`, []);
@@ -81,11 +72,11 @@ export function Stamp({ cuisine, size = 44 }) {
   return (
     <span className="stamp" style={{ width: size, height: size }} role="img" aria-label={`${c ? c.country : cuisine} stamp`}>
       <svg viewBox="0 0 44 44" width={size} height={size} aria-hidden="true">
-        <defs><clipPath id={id}><polygon points={STAMP_POINTS} /></clipPath></defs>
+        <defs><clipPath id={id}><circle cx="22" cy="22" r="22" /></clipPath></defs>
         <g clipPath={`url(#${id})`}>
           {FLAGS[cuisine] ? <g transform="scale(2.75)">{FLAGS[cuisine]}</g> : <rect width="44" height="44" fill={STAMP_FILL[c?.color] || '#F97BAD'} />}
         </g>
-        <polygon points={STAMP_POINTS} fill="none" stroke="rgba(22,22,26,.18)" strokeWidth="1" />
+        <circle cx="22" cy="22" r="21.5" fill="none" stroke="rgba(22,22,26,.18)" strokeWidth="1" />
       </svg>
     </span>
   );

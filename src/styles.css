@@ -64,8 +64,8 @@ html.app-mode, html.app-mode body { background: var(--mp-page); }
 .abs { position: absolute; }
 .col { display: flex; flex-direction: column; }
 .row-inline { display: flex; gap: 8px; align-items: center; }
-.sticky-top { position: sticky; top: 0; z-index: 10; background: var(--mp-page); padding-bottom: 8px; }
-.sticky-bottom { position: sticky !important; bottom: 0; }
+.page-top { position: relative; padding-bottom: 8px; }
+.sticky-bottom { position: sticky !important; bottom: 0 !important; }
 .stage { margin: 4px 24px 0; border-radius: 28px; background: var(--mp-brand-soft); position: relative; overflow: hidden; display: flex; justify-content: center; }
 .step-header { position: absolute; left: 24px; top: 62px; display: flex; align-items: center; gap: 12px; z-index: 5; }
 

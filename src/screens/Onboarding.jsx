@@ -122,7 +122,7 @@ export function ShapeYourCook() {
   const nav = useNav();
   return (
     <>
-      <div className="sticky-top">
+      <div className="page-top">
         <div style={{ position: 'relative', height: 150 }}>
           <StatusBar />
           <StepHeader step={5} />

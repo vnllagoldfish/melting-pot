@@ -209,7 +209,7 @@ export function Wardrobe() {
   const nav = useNav();
   return (
     <>
-      <div className="sticky-top">
+      <div className="page-top">
         <div style={{ position: 'relative', height: 118 }}>
           <StatusBar />
           <NavBar title="Wardrobe" />
