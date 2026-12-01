@@ -41,18 +41,27 @@ export function Splash() {
 
 export function Welcome() {
   const nav = useNav();
-  const cast = [['ex2', -6, 18, 150, 90], ['ex5', 4, 128, 128, 130], ['ex3', -3, 236, 150, 90], ['ex7', 5, -30, 150, 90], ['ex1', -4, 290, 130, 200]];
+  // Positions, sizes, rotations and stacking order from the Figma "Start · Welcome" frame.
+  const cast = [
+    ['ex2', 7.15, 97.29, 150, 6],
+    ['ex5', 133.79, 125.33, 128, -4],
+    ['ex3', 230.67, 93.79, 150, 3],
+    ['ex7', 57.42, 197.16, 150, -5],
+    ['ex1', 188.88, 214.32, 130, 4],
+  ];
   return (
     <>
       <StatusBar />
-      {cast.map(([n, r, x, w, y], i) => (
-        <Stagger as="img" i={i} key={n} src={charSrc(n)} alt="" style={{ position: 'absolute', left: x, top: y, width: w, transform: `rotate(${r}deg)` }} />
+      {cast.map(([n, x, y, w, r], i) => (
+        <Stagger key={n} i={i} className="welcome-cast" style={{ left: x, top: y, width: w, '--rot': `${r}deg` }}>
+          <img src={charSrc(n)} alt="" />
+        </Stagger>
       ))}
       <div className="abs col" style={{ left: 24, top: 440, width: 354, gap: 12 }}>
         <h1 className="t-display">Melting Pot</h1>
-        <p className="t-body sec" style={{ maxWidth: 320 }}>Cook for yourself, share with your people, and watch your cooking travel the world.</p>
+        <p className="t-body sec">Cook for yourself, share with your people, and watch your cooking travel the world.</p>
       </div>
-      <div className="cta">
+      <div className="cta" style={{ bottom: 62 }}>
         <Button onClick={() => nav.go('create')}>Create account</Button>
         <Button variant="ghost" onClick={() => nav.go('login')}>I already have one</Button>
       </div>
